@@ -1,0 +1,6 @@
+Inter
+Copyright 2020 The Inter Project Authors
+Licensed under the SIL Open Font License, Version 1.1.
+https://github.com/rsms/inter
+
+These files are a Latin subset of Inter, generated for the getaserta.com pages.

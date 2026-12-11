@@ -1,398 +1,393 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aserta App | UK Food Allergen Compliance for Shopify</title>
-    <meta name="description" content="Shopify app for UK food allergen compliance: Natasha's Law scanning, automatic FIR-style allergen bolding, PDF audit reports, and re-check on every product edit. 14-day free trial · from $15/mo or $159/yr. Automated assistance — not legal advice, nor AI.">
-    
-    <link rel="icon" type="image/jpeg" href="/favicon.ico">
-    <style>
-        :root {
-            --primary: #1F4F82;
-            --primary-hover: #163a61;
-            --text-dark: #111827;
-            --text-light: #6d7175;
-            --bg-brand-light: #E0EDEE;
-            --bg-white: #ffffff;
-            --success: #1F7A4D;
-            --border: #cbd5e1;
-        }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        body { color: var(--text-dark); line-height: 1.6; background-color: var(--bg-white); }
-        h1, h2, h3 { font-weight: 700; line-height: 1.2; color: var(--text-dark); }
-        h1 { font-size: 3rem; margin-bottom: 1rem; }
-        h2 { font-size: 2.25rem; margin-bottom: 1.5rem; }
-        p { font-size: 1.125rem; color: var(--text-light); margin-bottom: 1.5rem; }
-        
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        section { padding: 80px 0; }
-        .bg-brand { background-color: var(--bg-brand-light); }
-
-        .btn {
-            display: inline-block;
-            background-color: var(--primary);
-            color: white;
-            padding: 14px 28px;
-            border-radius: 6px;
-            font-size: 1.125rem;
-            font-weight: 600;
-            text-decoration: none;
-            text-align: center;
-            transition: background 0.2s;
-            border: none;
-            cursor: pointer;
-        }
-        .btn:hover { background-color: var(--primary-hover); }
-        .btn-outline {
-            background-color: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-            padding: 8px 16px; 
-            font-size: 1rem;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        nav { padding: 15px 0; background-color: var(--bg-white); border-bottom: 1px solid var(--bg-brand-light); }
-        .nav-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 72px; width: auto; }
-
-        .hero { text-align: center; padding: 100px 0; border-bottom: 1px solid var(--border); }
-        .hero p { max-width: 800px; margin: 0 auto 2rem auto; font-size: 1.25rem; color: var(--text-dark); }
-
-        /* UPDATED GRID FOR SIDE-BY-SIDE LAYOUT */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr); /* Forces two equal columns */
-            gap: 30px;
-            margin-top: 40px;
-            align-items: stretch;
-        }
-
-        /* Responsive adjustment: Stack on mobile */
-        @media (max-width: 768px) {
-            .grid-2 {
-                grid-template-columns: 1fr;
-            }
-            h1 { font-size: 2.25rem; }
-        }
-
-        .feature-card {
-            background: var(--bg-white);
-            padding: 30px;
-            border-radius: 8px;
-            border: 1px solid var(--bg-brand-light);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-        
-        .pricing-card {
-            background: var(--bg-white);
-            padding: 40px;
-            border-radius: 8px;
-            border: 2px solid var(--primary);
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(31, 79, 130, 0.15);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .badge {
-            position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--success);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.875rem;
-            font-weight: bold;
-            white-space: nowrap;
-        }
-        .price { font-size: 3.5rem; font-weight: 800; color: var(--text-dark); margin: 20px 0; line-height: 1; }
-        .price span { font-size: 1rem; font-weight: 400; color: var(--text-light); }
-        
-        .pricing-features { list-style: none; margin: 20px 0 30px 0; text-align: left; flex-grow: 1; }
-        .pricing-features li { padding: 10px 0; border-bottom: 1px solid var(--bg-brand-light); color: var(--text-dark); font-size: 1rem; }
-        .pricing-features li::before { content: "✓ "; color: var(--success); font-weight: bold; margin-right: 8px; }
-
-        /* Footer Styles */
-        footer { 
-            background: var(--primary); 
-            color: white; 
-            padding: 50px 0 30px 0;
-        }
-        
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-        
-        .footer-section h4 {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #E0EDEE;
-        }
-        
-        .footer-section ul {
-            list-style: none;
-            padding: 0;
-        }
-        
-        .footer-section li {
-            margin-bottom: 12px;
-        }
-        
-        .footer-section a {
-            color: #E0EDEE;
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.2s;
-        }
-        
-        .footer-section a:hover {
-            color: white;
-            text-decoration: underline;
-        }
-        
-        .footer-divider {
-            border: none;
-            border-top: 1px solid rgba(255,255,255,0.2);
-            margin: 30px 0;
-        }
-        
-        .footer-bottom {
-            text-align: center;
-            font-size: 12px;
-            color: #b0bec5;
-        }
-
-        .honesty-strip {
-            text-align: center;
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 24px 20px;
-            font-size: 0.95rem;
-            color: var(--text-light);
-            border-top: 1px solid var(--border);
-        }
-        .honesty-strip a { color: var(--primary); font-weight: 600; }
-        .support-fab { background-color: #1F4F82; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; }
-        .support-box { display: none; position: absolute; bottom: 80px; right: 0; width: 320px; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); border: 1px solid #E0EDEE; overflow: hidden; }
-
-        @media (max-width: 768px) {
-            .footer-grid {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aserta — Ingredient compliance, automated</title>
+  <meta name="description" content="Aserta scans your product ingredients and flags restricted substances, allergens, and mandatory label warnings against current regulations — so you catch a compliance problem before your customers or the regulators do.">
+  <link rel="canonical" href="https://getaserta.com/app">
+  <meta name="theme-color" content="#d7e6eb">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aserta">
+  <meta property="og:url" content="https://getaserta.com/app">
+  <meta property="og:title" content="Aserta — Ingredient compliance, automated">
+  <meta property="og:description" content="Aserta scans your product ingredients and flags restricted substances, allergens, and mandatory label warnings against current regulations — so you catch a compliance problem before your customers or the regulators do.">
+  <meta property="og:image" content="https://getaserta.com/assets/app-store-hero.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aserta — Ingredient compliance, automated">
+  <meta name="twitter:description" content="Aserta scans your product ingredients and flags restricted substances, allergens, and mandatory label warnings against current regulations — so you catch a compliance problem before your customers or the regulators do.">
+  <meta name="twitter:image" content="https://getaserta.com/assets/app-store-hero.png">
+  <link rel="icon" href="assets/mark.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Aserta",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Shopify",
+    "url": "https://getaserta.com/app",
+    "description": "Aserta scans your product ingredients and flags restricted substances, allergens, and mandatory label warnings against current regulations — so you catch a compliance problem before your customers or the regulators do.",
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "USD",
+      "lowPrice": "0",
+      "highPrice": "19.00",
+      "description": "One module is free to audit. The first paid module is $19.00 USD a month. Each further module is $9.50 USD a month while that first paid plan stays active."
+    }
+  }
+  </script>
 </head>
 <body>
-    <nav>
-        <div class="container nav-container">
-            <a href="index.html" class="logo">
-                <img src="/assets/asertalogo.png" alt="Aserta">
-            </a>
-            <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
-                <a href="app.html" style="color: var(--text-dark); text-decoration: none; font-weight: 600;">App</a>
-                <a href="shop-in-a-day.html" style="color: var(--text-dark); text-decoration: none; font-weight: 600;">Shop in a Day</a>
-                <a href="shopify-help.html" style="color: var(--text-dark); text-decoration: none; font-weight: 600;">Shopify help</a>
-                <a href="why-aserta.html" style="color: var(--text-dark); text-decoration: none; font-weight: 600;">Why Aserta</a>
-                <a href="https://apps.shopify.com/aserta" class="btn-outline">Install on Shopify</a>
-            </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="index.html">
+        <img src="assets/mark.jpg" width="640" height="574" alt="">
+        <span class="wordmark">Aserta</span>
+      </a>
+      <a class="button" data-install href="https://apps.shopify.com/aserta"><span class="long">Install on Shopify</span><span class="short">Install</span></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" data-nav aria-label="Page">
+        <a href="index.html">Home</a>
+        <a href="#problem">Problem</a>
+        <a href="#modules">Modules</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Shopify app for resellers and rebranders</p>
+          <h1>Ingredient compliance, <span class="line">automated</span></h1>
+          <p class="lede">Aserta scans your product ingredients and flags restricted substances, allergens, and mandatory label warnings against current regulations — so you catch a compliance problem before your customers or the regulators do.</p>
+          <div class="actions">
+            <a class="button" data-install href="https://apps.shopify.com/aserta">Install on Shopify</a>
+            <a class="button secondary" href="#how">How it works</a>
+          </div>
+          <ul class="points">
+            <li><strong>Global coverage</strong><span>UK and EU food allergens, US FDA, California Prop 65, and AU/NZ beauty, from one catalogue.</span></li>
+            <li><strong>Backed by law</strong><span>Every finding carries the legal authority and the citation the module was built from.</span></li>
+            <li><strong>Built for Shopify</strong><span>Installs in Admin, reads your products, and writes back only when you apply a fix.</span></li>
+          </ul>
         </div>
-    </nav>
 
-    <section class="hero bg-brand">
-        <div class="container">
-            <h1>Continuous compliance monitoring, keeps your UK food product pages compliant both automatically and continuously.</h1>
-            <p>Aserta scans your <strong>Shopify product descriptions</strong> for all the UK food allergens and variants applies <strong>FIR-style bolding</strong> where rules are clear, and re-checks whenever a product is edited — so your catalogue drift does not hide in long-tail SKUs. Where judgment is needed, we flag <strong>Needs Review</strong> instead of guessing.</p>
-            <a href="https://apps.shopify.com/aserta" class="btn">Start 14-day free trial</a>
-            <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 1.25rem; margin-bottom: 0;">Then from <strong>$15/mo</strong> or <strong>$159/yr</strong> · Automated assistance on Shopify text only — not legal advice, not physical label sign-off.</p>
-        </div>
-    </section>
-
-    <!-- Core Features Grid -->
-    <section class="bg-brand">
-        <div class="container">
-            <h2 style="text-align: center;">What Aserta does in Shopify</h2>
-            <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
-                <div class="feature-card">
-                    <h3>Continuous product page monitoring</h3>
-                    <p>Product pages evolve over time. Every update has the potential to introduce compliance drift. Aserta automatically re-audits monitored product descriptions whenever they're updated in Shopify, helping you identify issues before they spread across your catalogue.
-</p>
-                </div>
-                <div class="feature-card">
-                    <h3>* Automatic Allergen Emphasis</h3>
-                    <p><strong>UK Food:</strong> detects all 14 major allergens and emphasises them in ingredient lists (FIR-style bolding). Supports <strong>Contains:</strong> lines and common ingredient declaration formats.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Per product audit trail</h3>
-                    <p>Every audit records a compliance status in Shopify metafields, allowing your team to see <strong>Compliant</strong>, <strong>Needs Review</strong>, or detailed findings for every monitored product after each audit.
-</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Print ready labels</h3>
-                    <p>Generate print-ready labels directly from audited product data, helping reduce repetitive manual work while keeping your product information consistent. You remain responsible for confirming that printed labels accurately reflect your approved legal copy.</p>
-                </div>
+        <figure class="mock">
+          <p class="sr">Example of Aserta in Shopify Admin, using fictitious products. Sample oat bites needs milk emphasised under UK Food. Sample hand cream needs an INCI review. Nothing in the example is a real shop.</p>
+          <div class="mock-bar" aria-hidden="true">
+            <div>
+              <strong>Aserta</strong>
+              <div class="fine">Example catalogue</div>
             </div>
-        </div>
-    </section>
-
-    <!-- Pricing Section with Side-by-Side Boxes -->
-    <section id="pricing">
-        <div class="container">
-            <h2 style="text-align: center;">Simple pricing for UK food compliance.</h2>
-            <p style="text-align: center; margin-bottom: 40px;"><strong>14-day free trial</strong> on your first module. Cancel anytime from Shopify.</p>
-            
-            <div class="grid-2">
-                <!-- Box 1: UK Food -->
-                <div class="pricing-card">
-                    <div class="badge">Available now</div>
-                    <div>
-                        <h3 style="margin-top: 10px; font-size: 1.5rem; color: var(--primary);">UK Food</h3>
-                        <p style="font-size: 0.875rem; color: var(--text-light);">Natasha's Law · 14 allergen detection · FIR-style bolding</p>
-                        <div class="price">$15 <span>/ mo</span></div>
-                        <p style="font-size: 1rem; color: var(--text-light); margin-top: -10px;">or <strong>$159/yr</strong> (save $21)</p>
-                    </div>
-                    
-                    <ul class="pricing-features">
-                        <li><strong>14-day free trial</strong> — no charge until trial ends</li>
-                        <li>Full catalogue scan + automatic re-audit on every edit</li>
-                        <li>PDF audit reports + print-ready labels included</li>
-                        <li>Compliance metafield status on every scanned product</li>
-                        <li><strong>Sweep</strong> to undo applied changes when you need a rollback</li>
-                    </ul>
-                    
-                    <a href="https://apps.shopify.com/aserta" class="btn">Start free trial</a>
-                </div>
-
-                <!-- Box 2: More modules -->
-                <div class="pricing-card" style="border-color: var(--text-dark); background: #f8fafc;">
-                    <div class="badge" style="background: var(--text-dark);">Coming soon</div>
-                    <div>
-                        <h3 style="margin-top: 10px; font-size: 1.5rem; color: var(--text-dark);">More modules</h3>
-                        <p style="font-size: 0.875rem; color: var(--text-light);">US FDA · EU Food · California Prop 65 · AU/NZ Beauty</p>
-                        <div class="price" style="font-size: 2rem;">Modular</div>
-                        <p style="font-size: 0.875rem; color: var(--text-light); margin-top: -5px;">Pay only for the markets you sell into</p>
-                    </div>
-                    
-                    <ul class="pricing-features">
-                        <li>Additional regulatory modules launching in phases</li>
-                        <li>Same audit dashboard, PDF reports, and re-audit workflow</li>
-                        <li>Shown as <strong>Coming soon</strong> in the app until each module is live</li>
-                        <li>Install UK Food now — add other markets when they launch</li>
-                    </ul>
-                    
-                    <a href="https://apps.shopify.com/aserta" class="btn" style="background: var(--text-dark);">Install on Shopify</a>
-                </div>
+            <span class="badge">In Shopify Admin</span>
+          </div>
+          <div class="mock-body" aria-hidden="true">
+            <div class="tiles">
+              <div class="tile"><b>12</b><span>Products</span></div>
+              <div class="tile"><b>3</b><span>Need action</span></div>
+              <div class="tile"><b>2</b><span>Need review</span></div>
             </div>
-
-            <div class="honesty-strip">
-                <p style="margin-bottom: 0.75rem;">Aserta is <strong>automated assistance</strong> for Shopify product text — not a law firm, not a replacement for label review by your regulatory consultant, and not a guarantee of market compliance.</p>
-                <a href="faq.html">Read the FAQ</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Enhanced Footer with All Legal Documents -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-grid">
-                <!-- Product Section -->
-                <div class="footer-section">
-                    <h4>Product</h4>
-                    <ul>
-                        <li><a href="why-aserta.html">Why Aserta</a></li>
-                        <li><a href="app.html">App</a></li>
-                        <li><a href="shop-in-a-day.html">Shop in a Day</a></li>
-                        <li><a href="shopify-help.html">Shopify help</a></li>
-                        <li><a href="request.html">Request a shop</a></li>
-                        <li><a href="faq.html">FAQ</a></li>
-                        <li><a href="https://apps.shopify.com/aserta">Install App</a></li>
-                    </ul>
+            <article class="product">
+              <header>
+                <div>
+                  <strong>Sample oat bites</strong>
+                  <p>To fix: Allergen: Milk</p>
                 </div>
-
-                <!-- Legal Section -->
-                <div class="footer-section">
-                    <h4>Legal</h4>
-                    <ul>
-                        <li><a href="https://getaserta.com/terms.html" target="_blank">Terms of Service</a></li>
-                        <li><a href="https://getaserta.com/privacy.html" target="_blank">Privacy Policy</a></li>
-                        <li><a href="https://getaserta.com/acceptable-use-policy.html" target="_blank">Acceptable Use Policy</a></li>
-                    </ul>
+                <span class="pill">Action needed</span>
+              </header>
+              <div class="finding">
+                <strong>UK Food (FIR &amp; Natasha’s Law)</strong>
+                <span class="tag">Allergen: Milk</span>
+                <p>Found: milk powder. Allergens in the ingredient list need emphasis, so they stand out from the other ingredients.</p>
+              </div>
+              <div class="fix">
+                <strong>Proposed fix</strong>
+                <div class="pair">
+                  <div>Now: oats, honey, milk powder, sunflower oil</div>
+                  <div>After: oats, honey, <b>milk powder</b>, sunflower oil</div>
                 </div>
-
-                <!-- Compliance Section -->
-                <div class="footer-section">
-                    <h4>Compliance</h4>
-                    <ul>
-                        <li><a href="https://getaserta.com/data-processing-agreement.html" target="_blank">Data Processing Agreement</a></li>
-                        <li><a href="https://getaserta.com/subprocessors.html" target="_blank">Subprocessors List</a></li>
-                    </ul>
-                </div>
-
-                <!-- Support Section -->
-                <div class="footer-section">
-                    <h4>Support</h4>
-                    <ul>
-                        <li><a href="mailto:support@getaserta.com">support@getaserta.com</a></li>
-                        <li><a href="mailto:dpo@getaserta.com">DPO (dpo@getaserta.com)</a></li>
-                        <li><a href="https://getaserta.com" target="_blank">Website</a></li>
-                    </ul>
-                </div>
+                <p>You see this preview first. The product changes when you apply it, and you can undo.</p>
+                <span class="ghost">Preview fix</span>
+              </div>
+            </article>
+            <div class="quiet-row">
+              <div>
+                <strong>Sample hand cream</strong>
+                <p>Vague ingredient term “botanical extract”</p>
+              </div>
+              <span class="pill review">Needs review</span>
             </div>
-
-            <hr class="footer-divider">
-
-            <div class="footer-bottom">
-                <div style="font-size: 0.95rem; margin-bottom: 10px;">
-                    <strong>Aserta Ltd</strong><br>
-                    Eldridge Gardens, Romsey, Hampshire, United Kingdom
-                </div>
-                <p>&copy; 2026 Aserta Ltd. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <div class="support-widget-container">
-        <div id="supportBox" class="support-box">
-            <div style="background:var(--primary); color:white; padding:15px; display:flex; justify-content:space-between;">
-                <h4 style="margin:0">Support</h4>
-                <button onclick="toggleSupport()" style="background:none; border:none; color:white; cursor:pointer;">×</button>
-            </div>
-            <div style="padding:20px; text-align:center;">
-                <p style="font-size:0.9rem; margin-bottom:15px;">Response time is by a human and typically under 24 hours.</p>
-                <a href="mailto:support@getaserta.com" style="background:var(--success); color:white; padding:10px 20px; text-decoration:none; border-radius:6px; display:block;">Email Us</a>
-            </div>
-        </div>
-        <button class="support-fab" onclick="toggleSupport()">
-            <svg viewBox="0 0 24 24" width="28" fill="white"><path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM20 16H5.17L4 17.17V4H20V16Z"/></svg>
-        </button>
+          </div>
+        </figure>
+      </div>
     </div>
 
-    <script>
-        function toggleSupport() {
-            const box = document.getElementById('supportBox');
-            box.style.display = (box.style.display === 'block') ? 'none' : 'block';
-        }
-    </script>
+    <section id="problem">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>The shop that sells it answers for the listing.</h2>
+          <p>Resellers, white-label brands and private-label shops often buy a formula and put their own name on it. The factory made the product. The storefront is yours. Regulators look at the business that places the product in the customer’s hands: the allergens, the warnings, and the ingredient list on the page people actually buy from.</p>
+        </div>
+        <div class="split">
+          <article class="panel">
+            <h3>Chain of responsibility</h3>
+            <p>A supplier sheet does not update your Shopify description. If the listing and the product disagree — a missing allergen emphasis, a Prop 65 warning with no chemical named, a cosmetic ingredient list written in marketing language — that gap sits with the merchant selling it.</p>
+          </article>
+          <article class="panel">
+            <h3>One catalogue, several regions</h3>
+            <p>The same oat bar or hand cream may ship to the UK, the EU, the United States, California, Australia and New Zealand. Each region asks for something different. Aserta keeps those checks as versioned modules, so you turn on the regions you sell into.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="solution">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Audit and fix, inside Shopify.</h2>
+          <p>Shopify already has fields for allergen information and product disclosures. Aserta reads the ingredients and the copy you published, shows what it found, and fills those fields when you apply a fix. You keep the audit trail.</p>
+        </div>
+        <div class="panel">
+          <table class="compare">
+            <caption>Shopify alone, and Shopify with Aserta</caption>
+            <thead>
+              <tr>
+                <th scope="col">On the product</th>
+                <th scope="col">Shopify alone</th>
+                <th scope="col">With Aserta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Allergen information</th>
+                <td data-label="Shopify alone">You tick allergens by hand, product by product.</td>
+                <td data-label="With Aserta">A fix ticks the allergens found in the ingredients. Existing ticks stay. Aserta never unticks them.</td>
+              </tr>
+              <tr>
+                <th scope="row">Product disclosures</th>
+                <td data-label="Shopify alone">You write each warning yourself.</td>
+                <td data-label="With Aserta">A Prop 65 fix names the chemical and writes that wording into disclosures. Your other notices stay as they are.</td>
+              </tr>
+              <tr>
+                <th scope="row">Ingredient list</th>
+                <td data-label="Shopify alone">Whatever was typed into the description.</td>
+                <td data-label="With Aserta">UK allergens can be emphasised in the list. You compare now and after, then apply.</td>
+              </tr>
+              <tr>
+                <th scope="row">Why it changed</th>
+                <td data-label="Shopify alone">The admin does not record the legal reason.</td>
+                <td data-label="With Aserta">Each finding names the module, the authority and the citation.</td>
+              </tr>
+              <tr>
+                <th scope="row">When a list moves</th>
+                <td data-label="Shopify alone">You notice, or you don’t.</td>
+                <td data-label="With Aserta">Modules are versioned. The changelog records what was added, removed or revised, and you re-audit.</td>
+              </tr>
+              <tr>
+                <th scope="row">Allergens Shopify cannot tick</th>
+                <td data-label="Shopify alone">The field can only hold what its taxonomy lists.</td>
+                <td data-label="With Aserta">Aserta still flags the allergen on the product. If Shopify refuses a tick, the fix says so, and the other changes still apply.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>The regions on one catalogue.</h2>
+          <p>Four modules are billed. EU allergen checks travel with UK Food, because they share the list of 14. INCI quality travels with AU/NZ Beauty. You choose a free module for audit, and you pay for the regions where you also want fixes.</p>
+        </div>
+        <div class="cards">
+          <article class="panel card">
+            <h3>UK Food <span class="badge">FIR &amp; Natasha’s Law</span></h3>
+            <p>Checks the 14 major food allergens and whether they are emphasised in the ingredient list. Natasha’s Law covers food that is prepacked for direct sale. Distance sales still need accurate allergen information before purchase, and again with the delivery. Aserta keeps the product page consistent with the ingredients it read.</p>
+          </article>
+          <article class="panel card">
+            <h3>EU allergens <span class="badge">With UK Food</span></h3>
+            <p>The same 14 allergens used in EU food information rules. Aserta emphasises them and flags a missing or unclear mention. This is part of the UK Food module, so it is not a second charge.</p>
+          </article>
+          <article class="panel card">
+            <h3>US FDA <span class="badge">Nine major allergens</span></h3>
+            <p>Milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame. Flags a missing common name, and asks you to name the species when the rules call for fish, a tree nut or shellfish to be specific. Built from FALCPA and the FASTER Act.</p>
+          </article>
+          <article class="panel card">
+            <h3>California Prop 65 <span class="badge">Named chemical</span></h3>
+            <p>Checks the official list of chemicals, and product types that often need a warning, such as ceramics, brass and jewellery. The warning names the chemical. You pick the chemical when Aserta can only suggest one. It is written into the description and into Shopify’s Product disclosures. Add a warning when the product can actually expose a customer.</p>
+          </article>
+          <article class="panel card">
+            <h3>AU/NZ Beauty <span class="badge">SUSMP &amp; NZ cosmetics</span></h3>
+            <p>Banned and restricted substances under New Zealand’s Cosmetic Products Group Standard and Australia’s Poisons Standard (the SUSMP). A fix can add safety directions for a regulated substance. Banned ingredients are flagged for you to deal with, and that name is kept off the product page. Sunscreen pages are reviewed for the details Australian listings expect.</p>
+          </article>
+          <article class="panel card">
+            <h3>AU/NZ INCI quality <span class="badge quiet">Included with Beauty</span></h3>
+            <p>Review notes for cosmetic ingredient lists: vague terms such as “botanical extract”, marketing words inside the list, and common names that should be INCI. These notes tell you what to revise. They are included with AU/NZ Beauty, and they are not a separate module on the bill.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="how">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Three steps. Nothing changes until you say so.</h2>
+          <p>An audit only reads your products. A fix waits for a preview, and undo puts the description, tags and Shopify fields back.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Install and choose a module</h3>
+            <p>Aserta installs in Shopify Admin. The first module is free to audit, and you can change that choice until the first audit runs. After that, the free module stays put.</p>
+          </li>
+          <li>
+            <h3>Audit the catalogue</h3>
+            <p>Aserta reads each description and any ingredient metafield, then marks the product: compliant, action needed, or needs your review. A large catalogue can take a few minutes. You can leave the page.</p>
+          </li>
+          <li>
+            <h3>Preview, apply, undo</h3>
+            <p>Open a product, read the finding and the citation, and look at the before and after. Apply when it is right. Undo if you change your mind. Bulk fix works the same way: preview the set, then confirm.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="trust">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Citations you can read, and a record of the module.</h2>
+          <p>Aserta is a compliance aid for merchants. It is not a law firm, and a clear audit is not a guarantee that a listing meets every rule that applies to you.</p>
+        </div>
+        <div class="trust-grid">
+          <article class="panel">
+            <h3>What a finding shows</h3>
+            <p>The module name, what was matched, a plain-language note, and the legal basis that module was built from: the authority, the regulation, and a short quotation. The link goes to the source the module cites. You can export a compliance report — totals, the ingredients that come up most, the products that need action or review, and a sign-off line — as a PDF or a CSV. That is your audit trail.</p>
+          </article>
+          <article class="panel">
+            <h3>When the rules move</h3>
+            <p>Each module has a version. Module updates list substances and rules that were added, removed or revised, with the date. After an update, run Audit all. Version 2, current as of December 2026, scans the catalogue, keeps a Prop 65 warning singular and clean, and leaves a product alone when it already matches. If Shopify’s allergen taxonomy lags the list your module uses, the finding still stands on the product.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="pricing">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Start with one module. Add regions at half price.</h2>
+          <p>Prices are in US dollars. Shopify adds the charge to your Shopify bill every 30 days. The free module is an ongoing audit, not a timed trial.</p>
+        </div>
+        <div class="prices">
+          <article class="price">
+            <h3>Free module</h3>
+            <p class="amount">$0</p>
+            <ul>
+              <li>One module, your choice</li>
+              <li>Audit only</li>
+              <li>Change it until the first audit</li>
+              <li>Then that choice stays</li>
+            </ul>
+          </article>
+          <article class="price featured">
+            <h3>First paid module</h3>
+            <p class="amount">$19.00 <span>USD / month</span></p>
+            <ul>
+              <li>Audit and fix</li>
+              <li>One region to start</li>
+              <li>Further modules are half price</li>
+              <li>While this plan stays active</li>
+            </ul>
+          </article>
+          <article class="price">
+            <h3>Each further module</h3>
+            <p class="amount">$9.50 <span>USD / month</span></p>
+            <ul>
+              <li>Half price</li>
+              <li>For as long as the first paid plan lasts</li>
+              <li>Includes modules you add later</li>
+              <li>A later plan, after you cancel, is full price on every module</li>
+            </ul>
+          </article>
+        </div>
+        <div class="example">
+          <strong>A worked example.</strong>
+          <p>UK Food on the free audit, California Prop 65 as the first paid module ($19.00 USD) and AU/NZ Beauty next ($9.50 USD) comes to $28.50 USD a month, for as long as that first paid plan stays active. EU allergens are inside UK Food. INCI quality is inside AU/NZ Beauty.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2>Questions merchants ask first.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is this legal advice?</summary>
+            <p>No. Aserta shows what it found in your listings, with the citation the module was built from, so you can review the page. You remain responsible for the products you sell. A solicitor, a food-labelling consultant or a cosmetic safety assessor is the right next step when a finding needs a judgement.</p>
+          </details>
+          <details>
+            <summary>Does Natasha’s Law apply to every online food order?</summary>
+            <p>Natasha’s Law is the UK rule for food that is prepacked for direct sale: full ingredients, with allergens emphasised. It does not, by itself, cover every order placed online. Distance sales still need allergen information before the customer buys, and when the food arrives. The UK Food module checks the listing against that allergen list and the emphasis rules. It does not decide which regime applies to your kitchen.</p>
+          </details>
+          <details>
+            <summary>Will Aserta change products on its own?</summary>
+            <p>An audit only reads. A fix shows a preview: the finding, the citation, and the description now and after. The product changes when you apply it, including on a bulk fix, which asks you to confirm. Undo returns the description, the tags and the Shopify fields from that change. If someone edited the product after Aserta did, that later edit is left in place.</p>
+          </details>
+          <details>
+            <summary>I sell into more than one country. What do I pay?</summary>
+            <p>You turn on the modules for the regions you sell into. The first paid module is $19.00 USD a month. Each further module is $9.50 USD a month while that first paid plan stays active. The free module covers an audit of one module. EU allergen checks are part of UK Food. INCI quality is part of AU/NZ Beauty.</p>
+          </details>
+          <details>
+            <summary>What does the free module include?</summary>
+            <p>An audit of one module. You can switch which module that is until you run the first audit. Fixing, including emphasis, tags, Prop 65 warnings and Shopify field updates, is on a paid module. There is no separate free-trial period.</p>
+          </details>
+          <details>
+            <summary>What happens to warnings I already wrote?</summary>
+            <p>Your own product disclosures, such as a choking-hazard notice, are left alone. A Prop 65 warning Aserta adds is extra wording, and it names the chemical. Allergen ticks you already set are kept. Aserta adds the ones it found. It does not clear them.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="close">
+      <div class="wrap">
+        <div class="panel">
+          <h2>Catch it on the listing, while you can still edit it.</h2>
+          <p>Install Aserta in Shopify Admin, pick a module, and audit the catalogue you already sell.</p>
+          <div class="actions">
+            <a class="button" data-install href="https://apps.shopify.com/aserta">Install on Shopify</a>
+            <a class="button secondary" href="#pricing">See pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-brand">
+        <img src="assets/mark.jpg" width="44" height="40" alt="">
+        Aserta
+      </div>
+      <p>For Shopify merchants. Ingredient compliance, audited and fixed inside Admin.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="shop-in-a-day.html">Shop in a Day</a>
+        <a href="shopify-help.html">Shopify help</a>
+        <a href="https://apps.shopify.com/aserta">Install on Shopify</a>
+      </div>
+      <p>Aserta provides compliance guidance for Shopify merchants. It is not a law firm and it does not give legal advice. You remain responsible for the products you sell.</p>
+      <p>© 2026 Aserta</p>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
 </body>
 </html>
