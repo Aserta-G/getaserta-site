@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free ingredient check | Aserta</title>
+    <meta name="description" content="Paste one ingredient list and see what Aserta flags for California Prop 65, UK, EU and US food allergens, and AU/NZ beauty. Free, no account.">
+    <link rel="canonical" href="https://getaserta.com/check">
+    <link rel="icon" type="image/jpeg" href="/favicon.ico">
+    <style>
+        :root {
+            --primary: #1F4F82;
+            --primary-hover: #163a61;
+            --text-dark: #111827;
+            --text-light: #6d7175;
+            --bg-brand-light: #E0EDEE;
+            --bg-white: #ffffff;
+            --success: #1F7A4D;
+            --border: #cbd5e1;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { color: var(--text-dark); line-height: 1.6; background: var(--bg-white); }
+        h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+        h1 { font-size: 2.4rem; margin-bottom: 0.75rem; }
+        h2 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+        p { font-size: 1.05rem; color: var(--text-light); margin-bottom: 1rem; }
+        .container { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+        nav { padding: 15px 0; border-bottom: 1px solid var(--bg-brand-light); background: white; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .nav-links a { color: var(--text-dark); text-decoration: none; font-weight: 600; }
+        .logo img { height: 72px; }
+        .hero { padding: 48px 0 20px; background: var(--bg-brand-light); }
+        .hero p { color: var(--text-dark); max-width: 680px; }
+        main { padding: 28px 0 64px; }
+        label, legend { font-weight: 600; color: var(--text-dark); }
+        textarea {
+            width: 100%; min-height: 160px; padding: 14px; border: 1px solid var(--border);
+            border-radius: 6px; font-size: 1rem; color: var(--text-dark); resize: vertical;
+        }
+        fieldset { border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px 8px; margin: 16px 0; }
+        .checks { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+        .checks label { font-weight: 500; }
+        .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0 20px; }
+        button, .btn {
+            display: inline-block; background: var(--primary); color: #fff; text-decoration: none;
+            padding: 12px 20px; border-radius: 6px; font-weight: 600; border: 0; cursor: pointer; font-size: 1rem;
+        }
+        button.secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
+        button:hover, .btn:hover { background: var(--primary-hover); color: #fff; }
+        .note { background: white; border-left: 4px solid var(--primary); padding: 12px 14px; margin-bottom: 16px; }
+        .flag { background: var(--bg-brand-light); border-radius: 6px; padding: 14px 16px; margin-bottom: 10px; }
+        .flag strong { display: block; color: var(--text-dark); }
+        .flag p, .quiet { color: var(--text-dark); font-size: 0.98rem; }
+        .module { margin-top: 22px; }
+        .ok { color: var(--success); font-weight: 600; }
+        footer { background: var(--primary); color: #E0EDEE; padding: 36px 0 24px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .footer-grid h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+        .footer-grid ul { list-style: none; }
+        .footer-grid a { color: #E0EDEE; text-decoration: none; font-size: 14px; }
+        .footer-bottom { text-align: center; font-size: 12px; color: #b0bec5; margin-top: 28px; }
+        @media (max-width: 800px) { h1 { font-size: 1.9rem; } .logo img { height: 56px; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo"><img src="/assets/asertalogo.png" alt="Aserta"></a>
+            <div class="nav-links">
+                <a href="check.html">Free check</a>
+                <a href="app.html">The Aserta App</a>
+                <a href="shop-in-a-day.html">Shop in a Day</a>
+                <a href="shopify-help.html">Shopify help</a>
+                <a href="why-aserta.html">Why the Aserta App</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Check one ingredient list</h1>
+            <p>Paste the list from one product. Aserta shows the names it would flag. No account, and you do not need the Shopify app for this.</p>
+        </div>
+    </section>
+
+    <main>
+        <div class="container">
+            <p class="note">Automated assistance, not legal advice. A match means a name from Aserta's lists appears in the text. It does not mean a warning is required, and it cannot see bold or capital letters.</p>
+            <form id="checker">
+                <label for="ingredients">Ingredient list</label>
+                <textarea id="ingredients" name="ingredients" placeholder="oats, honey, milk powder, sunflower oil"></textarea>
+                <fieldset>
+                    <legend>Regions to check</legend>
+                    <div class="checks">
+                        <label><input type="checkbox" name="module" value="prop65" checked> California Prop 65</label>
+                        <label><input type="checkbox" name="module" value="us" checked> US food allergens</label>
+                        <label><input type="checkbox" name="module" value="uk" checked> UK food allergens</label>
+                        <label><input type="checkbox" name="module" value="eu" checked> EU food allergens</label>
+                        <label><input type="checkbox" name="module" value="au"> AU/NZ beauty (banned, restricted, fragrance allergens)</label>
+                    </div>
+                </fieldset>
+                <div class="actions">
+                    <button type="submit">See what is flagged</button>
+                    <button type="button" class="secondary" id="sample">Try a sample list</button>
+                </div>
+            </form>
+            <div id="results" aria-live="polite"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="check.html">Free ingredient check</a></li>
+                    <li><a href="app.html">The Aserta App</a></li>
+                    <li><a href="shop-in-a-day.html">Shop in a Day</a></li>
+                    <li><a href="shopify-help.html">Shopify help</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="terms.html">Terms</a></li>
+                    <li><a href="privacy.html">Privacy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:support@getaserta.com">support@getaserta.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer-bottom">Aserta Ltd · Eldridge Gardens, Romsey, Hampshire · © 2026</p>
+    </footer>
+
+    <script src="js/check-data.js"></script>
+    <script src="js/check.js"></script>
+    <script>
+        var MODULE_TITLES = {
+            prop65: "California Prop 65",
+            us: "US food allergens",
+            uk: "UK food allergens",
+            eu: "EU food allergens",
+            au: "AU/NZ beauty"
+        };
+        var form = document.getElementById("checker");
+        var box = document.getElementById("ingredients");
+        var results = document.getElementById("results");
+
+        document.getElementById("sample").addEventListener("click", function () {
+            box.value = "oats, honey, milk powder, sunflower oil, titanium dioxide";
+            form.requestSubmit();
+        });
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var text = box.value.trim();
+            var modules = Array.prototype.map.call(
+                form.querySelectorAll('input[name="module"]:checked'),
+                function (input) { return input.value; }
+            );
+            if (!text) {
+                results.innerHTML = "<p>Paste an ingredient list first.</p>";
+                return;
+            }
+            if (!modules.length) {
+                results.innerHTML = "<p>Choose at least one region.</p>";
+                return;
+            }
+            var outcome = window.AsertaCheck.scan(text, modules);
+            var html = "";
+            if (!outcome.flags.length) {
+                html += "<p class='ok'>Nothing on the selected lists was flagged in this text.</p>";
+                html += "<p>That is not a compliance certificate. The Shopify app also checks a whole catalogue, and whether allergens are emphasised on the product page.</p>";
+            } else {
+                modules.forEach(function (mod) {
+                    var rows = outcome.flags.filter(function (flag) { return flag.module === mod; });
+                    if (!rows.length) return;
+                    html += "<section class='module'><h2>" + MODULE_TITLES[mod] + "</h2>";
+                    rows.forEach(function (flag) {
+                        html += "<article class='flag'><strong>" + escapeHtml(flag.label) + "</strong>";
+                        html += "<p>Found: " + escapeHtml(flag.terms.join(", ")) + "</p>";
+                        html += "<p>" + escapeHtml(flag.detail) + "</p></article>";
+                    });
+                    html += "</section>";
+                });
+            }
+            if (outcome.notes.length) {
+                html += "<h2>Worth a closer look</h2>";
+                outcome.notes.forEach(function (note) {
+                    html += "<p class='quiet'>" + escapeHtml(note) + "</p>";
+                });
+            }
+            html += "<p><a class='btn' href='app.html'>See the Aserta app</a></p>";
+            html += "<p class='quiet'>The app reads your Shopify products and can preview a fix before anything is written. One module is free to audit. Aserta provides automated assistance, not legal advice.</p>";
+            results.innerHTML = html;
+        });
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+    </script>
+</body>
+</html>
