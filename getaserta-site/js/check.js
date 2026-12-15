@@ -1,13 +1,7 @@
 (function () {
-  var PLANT_BEFORE_BUTTER = {
-    peanut: 1, almond: 1, cocoa: 1, cacao: 1, shea: 1, mango: 1, nut: 1,
-    seed: 1, sunflower: 1, cashew: 1, soy: 1, soya: 1, apple: 1, illipe: 1,
-    kokum: 1, cupuacu: 1, murumuru: 1
-  };
-  var PLANT_BEFORE_MILK = {
-    coconut: 1, oat: 1, almond: 1, soy: 1, soya: 1, rice: 1, hemp: 1,
-    cashew: 1, pea: 1, macadamia: 1, hazelnut: 1, flax: 1, quinoa: 1
-  };
+  // Milk, butter, cream, lecithin and silica guards live in ingredientMatch.js,
+  // the same file the Shopify app uses. Flour and "lead to" stay here because
+  // they are only a problem for this page's shorter lists.
   var NON_GLUTEN_FLOUR = {
     rice: 1, almond: 1, oat: 1, oats: 1, coconut: 1, chickpea: 1, gram: 1,
     corn: 1, maize: 1, potato: 1, tapioca: 1, buckwheat: 1, chestnut: 1,
@@ -53,18 +47,16 @@
   }
 
   function suppressed(text, index, phrase, groupId) {
+    var shared = window.AsertaIngredientMatch;
+    if (shared && shared.isGuardedAllergen(phrase, text, index)) return true;
     var word = phrase.toLowerCase();
     var prev = prevWord(text, index);
     var next = nextWord(text, index, phrase.length);
-    if (word === "milk" && (PLANT_BEFORE_MILK[prev] || next === "thistle")) return true;
-    if (word === "butter" && PLANT_BEFORE_BUTTER[prev]) return true;
-    if (word === "cream" && (prev === "coconut" || next === "of")) return true;
     if (word === "flour") {
       var block = groupId === "wheat" ? NON_WHEAT_FLOUR : NON_GLUTEN_FLOUR;
       if (block[prev]) return true;
     }
     if (word === "lead" && (next === "to" || next === "the" || next === "a")) return true;
-    if (word === "silica") return true;
     return false;
   }
 
@@ -75,6 +67,9 @@
     if (kind === "prop65" && /aloe vera/i.test(label)) {
       return "Aloe vera is on the Prop 65 list for non-decolorized whole-leaf extract, not every aloe ingredient.";
     }
+    if (kind === "prop65" && /crystalline silica|quartz/i.test(label)) {
+      return "This is the Prop 65 listing for crystalline silica, airborne particles of respirable size. A name on a label is a prompt to check the form, not a warning by itself.";
+    }
     if (kind === "prop65") {
       return "This name is on the California Prop 65 list Aserta uses. A warning depends on exposure and the form of the chemical, not on the name alone.";
     }
@@ -84,24 +79,15 @@
     return label;
   }
 
-  function lecithinPhrases(groupId) {
-    var id = groupId.toLowerCase();
-    if (id.indexOf("soy") !== -1) return ["soy lecithin", "soya lecithin"];
-    if (id.indexOf("egg") !== -1) return ["egg lecithin"];
-    return [];
-  }
-
   function scan(text, modules) {
     var lists = window.ASERTA_LISTS || {};
     var flags = [];
     var notes = [];
-    var lower = text.toLowerCase();
-
-    if (/\blecithin\b/.test(lower) && !/\b(?:soy|soya|egg)\s+lecithin\b/.test(lower)) {
-      notes.push("Lecithin is listed without a source this check treats as an allergen. Name it as soy, soya, or egg if that is what it is. Sunflower lecithin is not flagged.");
-    }
-    if (/\bsilica\b/.test(lower)) {
-      notes.push("Silica is not flagged. The Prop 65 entry is crystalline silica, not every silica on a cream or powder label.");
+    var shared = window.AsertaIngredientMatch;
+    var lecithin = shared && shared.lecithinReview(text);
+    if (lecithin) notes.push(lecithin.notes[0]);
+    if (/\bsilica\b/i.test(text) && !/crystalline\s+silica/i.test(text)) {
+      notes.push("Silica on its own is not flagged. The Prop 65 listing is crystalline silica, airborne particles of respirable size.");
     }
 
     modules.forEach(function (mod) {
@@ -109,12 +95,9 @@
         var keywords = group.keywords.slice().sort(function (a, b) { return b.length - a.length; });
         var hits = [];
         keywords.forEach(function (keyword) {
-          var phrases = keyword.toLowerCase() === "lecithin" ? lecithinPhrases(group.id) : [keyword];
-          phrases.forEach(function (phrase) {
-            findSpans(text, phrase).forEach(function (at) {
-              if (suppressed(text, at, phrase, group.id)) return;
-              hits.push({ phrase: phrase, at: at, len: phrase.length });
-            });
+          findSpans(text, keyword).forEach(function (at) {
+            if (suppressed(text, at, keyword, group.id)) return;
+            hits.push({ phrase: keyword, at: at, len: keyword.length });
           });
         });
         hits.sort(function (a, b) { return b.len - a.len || a.at - b.at; });
