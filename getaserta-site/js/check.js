@@ -65,7 +65,7 @@
       return "Titanium dioxide is on the Prop 65 list for airborne, unbound particles. A name on a label is a prompt to check the form, not a warning by itself.";
     }
     if (kind === "prop65" && /aloe vera/i.test(label)) {
-      return "Aloe vera is on the Prop 65 list for non-decolorized whole-leaf extract, not every aloe ingredient.";
+      return "Aloe vera is on the Prop 65 list for non-decolorized whole leaf extract, not every aloe ingredient.";
     }
     if (kind === "prop65" && /crystalline silica|quartz/i.test(label)) {
       return "This is the Prop 65 listing for crystalline silica, airborne particles of respirable size. A name on a label is a prompt to check the form, not a warning by itself.";

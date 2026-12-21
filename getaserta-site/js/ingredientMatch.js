@@ -205,7 +205,7 @@ export function falseFixReviews(input) {
       moduleKey: "uk_allergens",
       label: "Milk",
       notes: [
-        "A milk, butter, or cream mark on this product comes from a non-dairy phrase such as coconut milk or shea butter. Undo that change if Aserta applied it.",
+        "A milk, butter, or cream mark on this product comes from a nondairy phrase such as coconut milk or shea butter. Undo that change if Aserta applied it.",
       ],
     });
   }
