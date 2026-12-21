@@ -60,7 +60,7 @@
     <main>
         <div class="container">
             <h1>Request Shop in a Day</h1>
-            <p>Tell us which package you want. A human at Aserta Ltd will reply, typically within one working day. This is not an instant checkout — we confirm scope before work starts.</p>
+            <p>Tell us which package you want. A human at Aserta Ltd will reply, typically within one working day. This is not an instant checkout, we confirm scope before work starts.</p>
             <p style="font-size: 0.95rem;">Read <a href="shop-in-a-day.html">how Day 1, Day 2, and niche selection split</a> first. Privacy: <a href="privacy.html">privacy policy</a>.</p>
 
             <form id="form" name="siad-request" method="POST" action="/request-thanks" data-netlify="true" netlify netlify-honeypot="bot-field">
@@ -81,14 +81,14 @@
                 <label for="package">Package</label>
                 <select id="package" name="package" required>
                     <option value="">Please choose</option>
-                    <option value="starter">Starter — shop only · £750 · 2 days</option>
-                    <option value="standard">Standard — shop + niche selection · £1050 · 14 days</option>
-                    <option value="advanced">Advanced — shop + niche + 40 products, blog, 3 pages, 3 collections · £1425 · 21 days</option>
-                    <option value="prelaunch">Pre launch check — review of a shop you built yourself · £149 · 3 working days</option>
+                    <option value="starter">Starter, shop only · £750 · 2 days</option>
+                    <option value="standard">Standard, shop + niche selection · £1050 · 14 days</option>
+                    <option value="advanced">Advanced, shop + niche + 40 products, blog, 3 pages, 3 collections · £1425 · 21 days</option>
+                    <option value="prelaunch">Pre launch check, review of a shop you built yourself · £149 · 3 working days</option>
                     <option value="not-sure">Not sure yet so please advise me</option>
                 </select>
 
-                <label for="shopify">Existing Shopify store URL <span style="font-weight:400;color:var(--text-light)">(optional)</span></label>
+                <label for="shopify">Existing Shopify store URL <span id="shopify-note" style="font-weight:400;color:var(--text-light)">(needed for a Pre launch check, otherwise optional)</span></label>
                 <input id="shopify" name="shopify_url" type="url" placeholder="https://">
                 <span class="hint" id="shopify-hint">Leave blank if you need a new client transfer store. For a Pre launch check, enter your shop’s address.</span>
 
@@ -110,7 +110,8 @@
             var sel = document.getElementById('package');
             var url = document.getElementById('shopify');
             if (pkg && sel && sel.querySelector('option[value="' + pkg + '"]')) sel.value = pkg;
-            function syncUrl() { if (url && sel) url.required = (sel.value === 'prelaunch'); }
+            var note = document.getElementById('shopify-note');
+            function syncUrl() { if (url && sel) { var pre = (sel.value === 'prelaunch'); url.required = pre; if (note) note.textContent = pre ? '(needed for a Pre launch check)' : '(needed for a Pre launch check, otherwise optional)'; } }
             if (sel) sel.addEventListener('change', syncUrl);
             syncUrl();
         })();
