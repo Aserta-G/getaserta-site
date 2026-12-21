@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop in a Day vs. doing it yourself with AI | Aserta Ltd</title>
+    <meta name="description" content="You can build a Shopify shop with AI. Here is an honest comparison of doing it yourself with AI and having Shop in a Day build it for you, with evidence behind your niche.">
+    <link rel="icon" type="image/jpeg" href="/favicon.ico">
+    <style>
+        :root {
+            --primary: #1F4F82;
+            --primary-hover: #163a61;
+            --text-dark: #111827;
+            --text-light: #6d7175;
+            --bg-brand-light: #E0EDEE;
+            --bg-white: #ffffff;
+            --success: #1F7A4D;
+            --border: #cbd5e1;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { color: var(--text-dark); line-height: 1.6; background-color: var(--bg-white); }
+        h1, h2, h3 { font-weight: 700; line-height: 1.2; color: var(--text-dark); }
+        h1 { font-size: 2.75rem; margin-bottom: 1rem; }
+        h2 { font-size: 2rem; margin-bottom: 1.25rem; }
+        h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        p { font-size: 1.125rem; color: var(--text-light); margin-bottom: 1.25rem; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 72px 0; }
+        .bg-brand { background-color: var(--bg-brand-light); }
+        .btn {
+            display: inline-block; background-color: var(--primary); color: white;
+            padding: 14px 28px; border-radius: 6px; font-size: 1.125rem; font-weight: 600;
+            text-decoration: none; border: none; cursor: pointer;
+        }
+        .btn:hover { background-color: var(--primary-hover); }
+        .btn-outline {
+            background: transparent; color: var(--primary); border: 2px solid var(--primary);
+            padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600;
+        }
+        nav { padding: 15px 0; background: var(--bg-white); border-bottom: 1px solid var(--bg-brand-light); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+        .nav-links a { color: var(--text-dark); text-decoration: none; font-weight: 600; }
+        .logo img { height: 72px; width: auto; }
+        .hero { text-align: center; padding: 88px 0; }
+        .hero p { max-width: 760px; margin: 0 auto 1.75rem; font-size: 1.2rem; color: var(--text-dark); }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .card { background: white; padding: 28px; border-radius: 8px; border: 1px solid var(--bg-brand-light); }
+        .pricing-card {
+            background: white; padding: 28px; border-radius: 8px; border: 2px solid var(--border);
+            display: flex; flex-direction: column;
+        }
+        .pricing-card.featured { border-color: var(--primary); }
+        .price { font-size: 2.25rem; font-weight: 800; margin: 8px 0 16px; }
+        .price span { font-size: 1rem; font-weight: 400; color: var(--text-light); }
+        ul.plain { margin: 0 0 1.25rem 1.2rem; color: var(--text-light); }
+        ul.plain li { margin-bottom: 0.4rem; }
+        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; text-align: center; }
+        .step { background: white; padding: 18px 12px; border-radius: 8px; border: 1px dashed var(--primary); }
+        .step strong { display: block; margin-bottom: 6px; }
+        .step span { font-size: 0.9rem; color: var(--text-light); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-top: 8px; }
+        th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+        th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-light); }
+        .yes { font-weight: 700; color: var(--success); }
+        .no { color: var(--text-light); }
+        footer { background: var(--primary); color: white; padding: 50px 0 30px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-section h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: #E0EDEE; margin-bottom: 15px; }
+        .footer-section ul { list-style: none; }
+        .footer-section li { margin-bottom: 12px; }
+        .footer-section a { color: #E0EDEE; text-decoration: none; font-size: 14px; }
+        .footer-bottom { text-align: center; font-size: 12px; color: #b0bec5; }
+        .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.2); margin: 30px 0; }
+        .narrow { max-width: 820px; margin: 0 auto; }
+        .narrow p, .narrow li { color: var(--text-dark); }
+        .narrow ul.plain li, .narrow ol li { color: var(--text-dark); margin-bottom: 0.5rem; font-size: 1.05rem; }
+        .problem { margin-bottom: 1.4rem; }
+        .problem h3 { margin-bottom: 0.35rem; }
+        .problem p { margin-bottom: 0; }
+        .compare th { font-size: 0.8rem; }
+        .compare td:first-child { font-weight: 600; color: var(--text-dark); }
+        .compare td:nth-child(3) { color: var(--text-dark); }
+        .offer { background: white; border: 2px solid var(--primary); border-radius: 8px; padding: 24px 26px; margin-top: 1.5rem; }
+        .faq h3 { margin-top: 1.4rem; }
+        @media (max-width: 900px) {
+            .grid-3, .steps { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+            h1 { font-size: 2.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-container">
+            <a class='logo' href='/'><img src="/assets/asertalogo.png" alt="Aserta"></a>
+            <div class="nav-links">
+                <a href='/app'>The Aserta App</a>
+                <a href='/shop-in-a-day'>Shop in a Day</a>
+                <a href='/why-shop-in-a-day'>Why Shop in a Day</a>
+                <a href='/shopify-help'>Shopify help</a>
+                <a href='/why-aserta'>Why Aserta</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero bg-brand">
+        <div class="container">
+            <h1>Shop in a Day vs. doing it yourself with AI</h1>
+            <p>You can build a Shopify shop with AI. So why pay someone? Here is an honest answer.</p>
+            <a class='btn' href='/request'>Start your brief</a>
+            <a class='btn-outline' href='#compare' style='margin-left: 10px;'>See the comparison</a>
+        </div>
+    </section>
+
+    <section>
+        <div class="container narrow">
+            <p>It’s a fair question. AI tools can write product descriptions, suggest business ideas and explain any Shopify setting you ask about. If you have the time, enjoy learning as you go, and feel confident judging which advice to trust, you can absolutely build a shop yourself.</p>
+            <p>But a shop that looks finished isn’t the same as a business that’s set up to sell. The hard part was never typing the words. It’s knowing <strong>which</strong> niche, <strong>which</strong> supplier, <strong>which</strong> settings and <strong>which</strong> rules apply, and getting them right first time. That’s what Shop in a Day is for.</p>
+
+            <h2 style="margin-top: 2.5rem;">What AI is genuinely good at</h2>
+            <ul class="plain">
+                <li>Drafting product descriptions, page copy and emails quickly</li>
+                <li>Explaining what a Shopify setting does</li>
+                <li>Brainstorming niche and brand ideas</li>
+                <li>Answering questions, as long as you know the right questions to ask</li>
+            </ul>
+            <p>We use AI too, for exactly these jobs. The difference is what surrounds it.</p>
+        </div>
+    </section>
+
+    <section class="bg-brand">
+        <div class="container narrow">
+            <h2>Where doing it yourself with AI usually goes wrong</h2>
+            <div class="problem"><h3>1. AI suggests niches; it can’t prove there’s a market.</h3>
+                <p>It doesn’t know today’s UK search volumes, how many reliable suppliers exist, or whether a niche is quietly dominated by local installers you can’t compete with. A niche can look perfect on paper, with plenty of searches, and still be a poor choice because the buyers want a local firm to fit it. Shop in a Day checks real demand, competition and supplier depth before recommending a niche, against set thresholds.</p></div>
+            <div class="problem"><h3>2. AI confidently makes things up.</h3>
+                <p>It will suggest brand names that are already trading, suppliers that don’t exist or don’t ship to the UK, and settings that belong to an older version of Shopify. Unless you check every answer, you build on mistakes you can’t see.</p></div>
+            <div class="problem"><h3>3. The blank page problem.</h3>
+                <p>AI answers the questions you ask. A shop needs dozens of decisions you may not know to ask about: theme and layout, collections and navigation, shipping zones, tax, policies and legal pages, product safety rules, search settings and what to switch on at launch. Miss one and it shows up later as lost sales, returns or a complaint.</p></div>
+            <div class="problem"><h3>4. Product rules and compliance.</h3>
+                <p>Depending on what you sell, there may be safety marking, labelling or allergen rules. AI may mention them in passing, or not at all. Our process flags these for your niche, and food, cosmetics and similar products can be checked with <a href="/app">Aserta, our compliance app</a>.</p></div>
+            <div class="problem"><h3>5. Time.</h3>
+                <p>Most do it yourself shops are built in evenings and weekends, over weeks or months of trial and error. Shop in a Day delivers a finished shop in 2 to 21 days, depending on the package.</p></div>
+            <div class="problem"><h3>6. Nobody is accountable.</h3>
+                <p>When an AI tool gets something wrong, it’s your problem to find and fix. With Shop in a Day, a named person is responsible for the build and answers your emails after handover.</p></div>
+        </div>
+    </section>
+
+    <section id="compare">
+        <div class="container narrow">
+            <h2 style="text-align:center;">Side by side</h2>
+            <table class="compare">
+                <thead><tr><th></th><th>Doing it yourself with AI</th><th>Shop in a Day</th></tr></thead>
+                <tbody>
+                    <tr><td>Choosing a niche</td><td>Ideas, but no evidence of demand</td><td>Researched against real search, competition and supplier data (Standard and Advanced)</td></tr>
+                    <tr><td>Brand name</td><td>Suggestions you must check yourself</td><td>Checked against existing businesses before use</td></tr>
+                    <tr><td>Suppliers</td><td>Often invented or out of date</td><td>Real suppliers, with a preference for UK based stock</td></tr>
+                    <tr><td>Store setup</td><td>You must know what to ask</td><td>A tested, step by step build process</td></tr>
+                    <tr><td>Product content</td><td>Generic unless you guide it closely</td><td>Written for your niche and customers</td></tr>
+                    <tr><td>Product rules</td><td>Easy to miss</td><td>Flagged for your niche; Aserta checks for food and cosmetics</td></tr>
+                    <tr><td>Time to launch</td><td>Weeks or months, alongside everything else</td><td>2 to 21 days</td></tr>
+                    <tr><td>Who’s responsible</td><td>You</td><td>Us, with email support after handover</td></tr>
+                    <tr><td>Up front cost</td><td>Low in money, high in time</td><td>From £750</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="bg-brand">
+        <div class="container narrow">
+            <h2>The packages</h2>
+            <ul class="plain">
+                <li><strong>Starter, £750, 2 days:</strong> your shop built from your brief, with up to 10 products.</li>
+                <li><strong>Standard, £1,050, 14 days:</strong> everything in Starter, plus researched niche selection.</li>
+                <li><strong>Advanced, £1,425, 21 days:</strong> everything in Standard, with 40 products, a news blog and first post, 3 extra pages and 3 extra collections.</li>
+                <li><strong>Pre launch check, £149, 3 working days:</strong> for shops you’ve built yourself (see below).</li>
+            </ul>
+            <p><strong>No ongoing fees from us.</strong> Once your shop is handed over, you pay only Shopify and any apps you choose.</p>
+            <p><a href="/shop-in-a-day#packages">See full package details</a></p>
+
+            <h2 style="margin-top: 2.5rem;">How it works</h2>
+            <ol style="margin-left: 1.3rem;">
+                <li><strong>You fill in a short brief</strong> and we have a short call.</li>
+                <li><strong>We research and build</strong> your shop to a proven process.</li>
+                <li><strong>We transfer the shop to you.</strong> It’s yours: your Shopify account, your customers, your data.</li>
+                <li><strong>You switch on payments and connect your accounts</strong>, following a clear written guide, with email support if you get stuck.</li>
+            </ol>
+        </div>
+    </section>
+
+    <section>
+        <div class="container narrow">
+            <h2>Who’s behind it</h2>
+            <p>Shop in a Day is run by Graham Bailey, a qualified management accountant with years of running several of his own Shopify stores and building Aserta, a Shopify compliance app. You’re not buying a template; you’re buying judgement.</p>
+
+            <h2 id="pre-launch" style="margin-top: 2.5rem;">When doing it yourself is the right choice</h2>
+            <p>We’d rather you choose well than choose us. Doing it yourself with AI is a good option if:</p>
+            <ul class="plain">
+                <li>you already know your niche and have a supplier you trust</li>
+                <li>you have plenty of time and enjoy learning the details</li>
+                <li>your budget is very tight and your time isn’t</li>
+            </ul>
+            <div class="offer">
+                <h3>Pre launch check, £149</h3>
+                <p>If that’s you, go for it. Before you launch, our <strong>Pre launch check (£149)</strong> gives you an experienced second pair of eyes. We review your niche evidence, store settings, policies and legal pages, shipping and tax, product pages and any product rules that apply, then send you a written report with a prioritised fix list within 3 working days. If you then decide you’d rather we built it, the full £149 comes off any package booked within 30 days.</p>
+                <a class='btn' href='/request?package=prelaunch' style='margin-top: 1rem;'>Book a Pre launch check</a>
+            </div>
+            <p style="margin-top: 1.5rem;">If your time is worth more than the fee, you want evidence behind your niche, or you simply want it done properly first time, Shop in a Day is the better route.</p>
+        </div>
+    </section>
+
+    <section class="bg-brand">
+        <div class="container narrow faq">
+            <h2>Questions</h2>
+            <h3>Do you use AI?</h3>
+            <p>Yes, for drafting and speed, inside a tested process with human checks at every step. AI is our tool, not our substitute for judgement.</p>
+            <h3>Who owns the shop?</h3>
+            <p>You do. The shop is transferred to your own Shopify account at handover.</p>
+            <h3>What happens after handover?</h3>
+            <p>You switch on payments and connect your accounts using our written guide, with email support.</p>
+        </div>
+    </section>
+
+    <section style="text-align:center;">
+        <div class="container">
+            <h2>Ready to skip the trial and error?</h2>
+            <p>Tell us which package you want. A human replies, typically within one working day.</p>
+            <a class='btn' href='/request'>Start your brief</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href='/'>Home</a></li>
+                        <li><a href='/app'>The Aserta App</a></li>
+                        <li><a href='/shop-in-a-day'>Shop in a Day</a></li>
+                        <li><a href='/why-shop-in-a-day'>Why Shop in a Day</a></li>
+                        <li><a href='/shopify-help'>Shopify help</a></li>
+                        <li><a href='/request'>Request a shop</a></li>
+                        <li><a href='/faq'>FAQ</a></li>
+                        <li><a href="https://apps.shopify.com/aserta">Install App</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href='/terms'>Terms of Service</a></li>
+                        <li><a href='/privacy'>Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="mailto:support@getaserta.com">support@getaserta.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <p><strong>Aserta Ltd</strong> · Eldridge Gardens, Romsey, Hampshire, United Kingdom</p>
+                <p>&copy; 2026 Aserta Ltd. Shop in a Day is not a guarantee of sales.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -174,7 +174,7 @@
         <p><strong>Personal Data (under this DPA):</strong> Any personal data contained in product catalogue content that Aserta accesses, analyses, or modifies through the Shopify API in providing the Service — for example, a testimonial quote with a customer name in a product description. Product ingredients and titles are usually <strong>not</strong> personal data.</p>
         <p><strong>Processing:</strong> Any operation performed on personal data, including access, analysis, modification, transmission, storage, or deletion.</p>
         <p><strong>Data Subject:</strong> An identifiable natural person whose personal data appears in product content processed under this DPA. Aserta does <strong>not</strong> routinely process the Controller&rsquo;s buyers&rsquo; order, account, or payment data.</p>
-        <p><strong>Sub-processor:</strong> A third party engaged by Aserta to process personal data on the Controller&rsquo;s behalf under this DPA (listed at <a href="https://getaserta.com/subprocessors.html">getaserta.com/subprocessors</a>).</p>
+        <p><strong>Subprocessor:</strong> A third party engaged by Aserta to process personal data on the Controller&rsquo;s behalf under this DPA (listed at <a href="https://getaserta.com/subprocessors.html">getaserta.com/subprocessors</a>).</p>
         <p><strong>Service:</strong> The Aserta Shopify application and related compliance audit features subscribed to by the Controller.</p>
 
         <h2>2. Scope and purpose</h2>
@@ -225,7 +225,7 @@
             </tr>
             <tr>
                 <td>Access &amp; analysis</td>
-                <td>Read product catalogue fields via Shopify API; run rule-based compliance checks</td>
+                <td>Read product catalogue fields via Shopify API; run rule based compliance checks</td>
             </tr>
             <tr>
                 <td>Modification</td>
@@ -237,7 +237,7 @@
             </tr>
             <tr>
                 <td>Deletion</td>
-                <td>Cease processing on uninstall; delete Aserta-held connection records promptly; Shopify GDPR webhooks implemented (see Section 6)</td>
+                <td>Cease processing on uninstall; delete Aserta held connection records promptly; Shopify GDPR webhooks implemented (see Section 6)</td>
             </tr>
         </table>
 
@@ -269,24 +269,24 @@
         </ul>
         <p>Encryption at rest and other hosting security features depend on our database/hosting tier; see Render&rsquo;s documentation and our Subprocessors page.</p>
 
-        <h3>5.2 Sub-processors</h3>
-        <p>Aserta uses sub-processors to host and operate the Service, including:</p>
+        <h3>5.2 Subprocessors</h3>
+        <p>Aserta uses subprocessors to host and operate the Service, including:</p>
         <ul>
             <li><strong>Render</strong> — application and database hosting (United States);</li>
             <li><strong>Shopify</strong> — platform API, billing integration, and mandatory compliance webhooks.</li>
         </ul>
-        <p>Current sub-processors, locations, and roles are published at <a href="https://getaserta.com/subprocessors.html">https://getaserta.com/subprocessors.html</a>.</p>
-        <p>We will give reasonable notice (aiming for at least <strong>30 days</strong>) before a new sub-processor processes personal data under this DPA. You may object within that period by emailing <a href="mailto:dpo@getaserta.com">dpo@getaserta.com</a>.</p>
+        <p>Current subprocessors, locations, and roles are published at <a href="https://getaserta.com/subprocessors.html">https://getaserta.com/subprocessors.html</a>.</p>
+        <p>We will give reasonable notice (aiming for at least <strong>30 days</strong>) before a new subprocessor processes personal data under this DPA. You may object within that period by emailing <a href="mailto:dpo@getaserta.com">dpo@getaserta.com</a>.</p>
 
         <h3>5.3 International data transfers</h3>
-        <p>Aserta&rsquo;s application database is hosted in the <strong>United States</strong> (Render). Where personal data is transferred outside the UK, Aserta uses appropriate safeguards, which may include the UK <strong>International Data Transfer Agreement (IDTA)</strong> and/or UK Addendum to EU Standard Contractual Clauses with sub-processors, and Shopify&rsquo;s contractual transfer mechanisms for data processed through the Shopify platform.</p>
+        <p>Aserta&rsquo;s application database is hosted in the <strong>United States</strong> (Render). Where personal data is transferred outside the UK, Aserta uses appropriate safeguards, which may include the UK <strong>International Data Transfer Agreement (IDTA)</strong> and/or UK Addendum to EU Standard Contractual Clauses with subprocessors, and Shopify&rsquo;s contractual transfer mechanisms for data processed through the Shopify platform.</p>
 
         <h2>6. Data subject rights and Shopify GDPR webhooks</h2>
         <h3>6.1 Controller responsibilities</h3>
         <p>The Controller is responsible for responding to data subject requests relating to personal data in their store. Aserta will assist the Controller, where reasonable, with requests that relate to personal data processed under this DPA.</p>
 
         <h3>6.2 Shopify mandatory webhooks</h3>
-        <p>Aserta implements Shopify&rsquo;s mandatory endpoints (<code>customers/data_request</code>, <code>customers/redact</code>, <code>shop/redact</code>). Because the Service focuses on <strong>product catalogue text</strong> and Aserta does <strong>not</strong> routinely store end-customer profile or order data, these webhooks typically require no additional deletion beyond confirming Aserta holds no relevant records. If personal data were present in our systems, Aserta would delete it within a reasonable period.</p>
+        <p>Aserta implements Shopify&rsquo;s mandatory endpoints (<code>customers/data_request</code>, <code>customers/redact</code>, <code>shop/redact</code>). Because the Service focuses on <strong>product catalogue text</strong> and Aserta does <strong>not</strong> routinely store end customer profile or order data, these webhooks typically require no additional deletion beyond confirming Aserta holds no relevant records. If personal data were present in our systems, Aserta would delete it within a reasonable period.</p>
 
         <h3>6.3 Assistance</h3>
         <p>Upon the Controller&rsquo;s written request relating to personal data processed under this DPA, Aserta will respond within <strong>one month</strong>, unless a longer period is permitted by law. Requests may include access, rectification, erasure, restriction, or portability where applicable and technically feasible.</p>
@@ -334,7 +334,7 @@
         </table>
 
         <h3>9.2 Deletion on uninstall</h3>
-        <p>When the Controller uninstalls the app, Aserta deletes active store connection records <strong>promptly</strong> (including OAuth credentials). A limited grace-period record may be retained until a prepaid period expires (see Privacy Policy). Processing of product data under this DPA ceases when the app is uninstalled or access is revoked.</p>
+        <p>When the Controller uninstalls the app, Aserta deletes active store connection records <strong>promptly</strong> (including OAuth credentials). A limited grace period record may be retained until a prepaid period expires (see Privacy Policy). Processing of product data under this DPA ceases when the app is uninstalled or access is revoked.</p>
 
         <h2>10. Limitation of Liability</h2>
         <p>To the maximum extent permitted by law, Aserta's liability under this DPA shall be limited to the fees paid by the Controller in the 12 months preceding the claim, or £50, whichever is greater. This limitation does not apply to:</p>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Request Shop in a Day | Aserta Ltd</title>
-    <meta name="description" content="Request a Shop in a Day Shopify build from Aserta Ltd. Starter, Standard (with niche selection), or Advanced.">
+    <meta name="description" content="Request a Shop in a Day Shopify build from Aserta Ltd. Starter, Standard (with niche selection), Advanced, or a £149 Pre launch check for a shop you built yourself.">
     <link rel="icon" type="image/jpeg" href="/favicon.ico">
     <style>
         :root {
@@ -84,14 +84,15 @@
                     <option value="starter">Starter — shop only · £750 · 2 days</option>
                     <option value="standard">Standard — shop + niche selection · £1050 · 14 days</option>
                     <option value="advanced">Advanced — shop + niche + 40 products, blog, 3 pages, 3 collections · £1425 · 21 days</option>
+                    <option value="prelaunch">Pre launch check — review of a shop you built yourself · £149 · 3 working days</option>
                     <option value="not-sure">Not sure yet so please advise me</option>
                 </select>
 
                 <label for="shopify">Existing Shopify store URL <span style="font-weight:400;color:var(--text-light)">(optional)</span></label>
                 <input id="shopify" name="shopify_url" type="url" placeholder="https://">
-                <span class="hint">Leave blank if you need a new client-transfer store.</span>
+                <span class="hint" id="shopify-hint">Leave blank if you need a new client transfer store. For a Pre launch check, enter your shop’s address.</span>
 
-                <label for="message">What you want to sell, or your 10 seed niches</label>
+                <label for="message">What you want to sell, or your 10 seed niches. For a Pre launch check, tell us what you sell and anything you want us to look at.</label>
                 <textarea id="message" name="message" required placeholder="Niche ideas, or confirm you already know the range."></textarea>
 
                 <button class="btn" type="submit">Send request</button>
@@ -106,10 +107,12 @@
         (function () {
             var params = new URLSearchParams(window.location.search);
             var pkg = params.get('package');
-            if (pkg) {
-                var sel = document.getElementById('package');
-                if (sel && sel.querySelector('option[value="' + pkg + '"]')) sel.value = pkg;
-            }
+            var sel = document.getElementById('package');
+            var url = document.getElementById('shopify');
+            if (pkg && sel && sel.querySelector('option[value="' + pkg + '"]')) sel.value = pkg;
+            function syncUrl() { if (url && sel) url.required = (sel.value === 'prelaunch'); }
+            if (sel) sel.addEventListener('change', syncUrl);
+            syncUrl();
         })();
     </script>
 </body>
